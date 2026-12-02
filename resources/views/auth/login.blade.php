@@ -43,9 +43,19 @@
 
                             <button class="btn btn-primary w-100 text-uppercase" type="submit">Log In</button>
 
+                            <!-- Tambahkan di bawah input Password atau di sebelah Create Account -->
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="form-check mb-0">
+                                    <input class="form-check-input form-check-input_fill" type="checkbox" name="remember"
+                                        id="remember" {{ old('remember') ? 'checked' : '' }}>
+                                    <label class="form-check-label text-secondary" for="remember">Remember me</label>
+                                </div>
+                                <a href="{{ route('password.request') }}" class="btn-text">Forgot password?</a>
+                            </div>
+
                             <div class="customer-option mt-4 text-center">
                                 <span class="text-secondary">No account yet?</span>
-                                <a href="{{route('register')}}" class="btn-text js-show-register">Create Account</a> | <a
+                                <a href="{{ route('register') }}" class="btn-text js-show-register">Create Account</a> | <a
                                     href="my-account.html" class="btn-text js-show-register">My Account</a>
                             </div>
                         </form>

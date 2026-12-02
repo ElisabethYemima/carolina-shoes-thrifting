@@ -6,11 +6,12 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WishlistController;
+use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Middleware\AuthAdmin;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Auth::routes();
+Auth::routes(['reset' => false]);
 // index Routes
 Route::get('/', [HomeController::class, 'index'])->name('home.index');
 
@@ -54,6 +55,8 @@ Route::post('/contact/store', [HomeController::class, 'contact_store'])->name('h
 Route::get('/search', [HomeController::class, 'search'])->name('home.search');
 #----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+Route::get('/password/reset', [ResetPasswordController::class, 'showResetForm'])->name('password.request');
+Route::post('/password/reset', [ResetPasswordController::class, 'reset'])->name('password.update');
 // Auth Routes
 Route::middleware(['auth'])->group(function () {
     // User Routes:
