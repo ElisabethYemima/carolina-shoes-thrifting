@@ -325,11 +325,47 @@ public function update_order_tracking(Request $request, $order_id)
 
     //--------------------------- Search Functions -----------------------------
     public function search(Request $request)
-    {
-        $query   = $request->input('query');
-        $results = Product::where('name', 'LIKE', "%{$query}%")->take(8)->get();
-        return response()->json($results);
+{
+    $query = strtolower(trim($request->input('query')));
+
+    // Daftar menu sidebar admin
+    $menus = [
+        ['name' => 'Dashboard',  'url' => route('admin.index')],
+        ['name' => 'Products',   'url' => route('admin.products')],
+        ['name' => 'Add Product','url' => route('admin.product.add')],
+        ['name' => 'Brand',      'url' => route('admin.brands')],
+        ['name' => 'Category',   'url' => route('admin.categories')],
+        ['name' => 'Order',      'url' => route('admin.orders')],
+        ['name' => 'Slides',     'url' => route('admin.slides')],
+        ['name' => 'Coupons',    'url' => route('admin.coupons')],
+        ['name' => 'Contacts',   'url' => route('admin.contacts')],
+        ['name' => 'User',       'url' => route('admin.users')],
+    ];
+
+    // Cari menu yang cocok
+    $matchedMenus = array_values(array_filter($menus, function ($menu) use ($query) {
+        return str_contains(strtolower($menu['name']), $query);
+    }));
+
+    // Jika request berasal dari tombol Enter (bukan AJAX)
+    if (!$request->ajax()) {
+        if (count($matchedMenus) > 0) {
+            return redirect($matchedMenus[0]['url']);
+        }
+        return redirect()->route('admin.products');
     }
+
+    // Jika request berasal dari ketikan live (AJAX)
+    $products = Product::where('name', 'LIKE', "%{$query}%")
+                        ->orWhere('SKU', 'LIKE', "%{$query}%")
+                        ->take(5)
+                        ->get();
+
+    return response()->json([
+        'menus'    => $matchedMenus,
+        'products' => $products,
+    ]);
+}
 
     //--------------------------- Users Functions -----------------------------
     public function users(Request $request)

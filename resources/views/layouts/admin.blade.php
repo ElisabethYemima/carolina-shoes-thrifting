@@ -218,18 +218,18 @@
                                 </div>
 
 
-                                <form class="form-search flex-grow">
+                                <form class="form-search flex-grow" action="{{ route('admin.search') }}"
+                                    method="GET">
                                     <fieldset class="name">
-                                        <input type="text" placeholder="Search here..." class="show-search"
-                                            name="name" id="search-input" tabindex="2" value=""
-                                            aria-required="true" required="" autocomplete="off">
+                                        <input type="text" placeholder="Search menu or products..."
+                                            class="show-search" name="query" id="search-input" tabindex="2"
+                                            value="{{ request('query') }}" autocomplete="off">
                                     </fieldset>
                                     <div class="button-submit">
-                                        <button class="" type="submit"><i class="icon- ajax"></i></button>
+                                        <button type="submit"><i class="icon-search"></i></button>
                                     </div>
                                     <div class="box-content-search">
-                                        <ul id="box-content-search">
-                                        </ul>
+                                        <ul id="box-content-search"></ul>
                                     </div>
                                 </form>
 
@@ -407,7 +407,7 @@
         $(function() {
             $("#search-input").on("keyup", function() {
                 var searchQuery = $(this).val();
-                if (searchQuery.length > 2) {
+                if (searchQuery.length >= 2) {
                     $.ajax({
                         type: "GET",
                         url: "{{ route('admin.search') }}",
@@ -417,33 +417,44 @@
                         dataType: 'json',
                         success: function(data) {
                             $("#box-content-search").html('');
-                            $.each(data, function(index, item) {
-                                var url =
-                                    "{{ route('admin.product.edit', ['id' => 'product_id']) }}";
-                                var link = url.replace('product_id', item.id);
 
-                                $("#box-content-search").append(
-                                    `<li>
-                                        <ul>
-                                            <li class="product-item gap14 mb-10">
-                                                <div class="image no-bg">
-                                                    <img src="{{ asset('uploads/products/thumbnails') }}/${item.image}" alt="${item.name}">
-                                                </div>
-                                                <div class="flex items-center justify-between gap20 flex-grow">
-                                                    <div class="name">
-                                                        <a href="${link}" class="body-text">${item.name}</a>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                            <li class="mb-10">
-                                                <div class="divider"></div>
-                                            </li>
-                                        </ul>
-                                    </li>`
-                                );
+                            // Tampilkan hasil Menu
+                            $.each(data.menus, function(index, menu) {
+                                $("#box-content-search").append(`
+                            <li class="product-item gap14 mb-10">
+                                <div class="flex items-center justify-between gap20 flex-grow">
+                                    <div class="name">
+                                        <a href="${menu.url}" class="body-text fw-bold">Menu: ${menu.name}</a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="mb-10"><div class="divider"></div></li>
+                        `);
+                            });
+
+                            // Tampilkan hasil Produk
+                            $.each(data.products, function(index, item) {
+                                var url =
+                                    "{{ route('admin.product.edit', ['id' => 'pls']) }}"
+                                    .replace('pls', item.id);
+                                $("#box-content-search").append(`
+                            <li class="product-item gap14 mb-10">
+                                <div class="image no-bg">
+                                    <img src="{{ asset('uploads/products/thumbnails') }}/${item.image}" alt="${item.name}">
+                                </div>
+                                <div class="flex items-center justify-between gap20 flex-grow">
+                                    <div class="name">
+                                        <a href="${url}" class="body-text">${item.name}</a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="mb-10"><div class="divider"></div></li>
+                        `);
                             });
                         }
                     });
+                } else {
+                    $("#box-content-search").html('');
                 }
             });
         });
