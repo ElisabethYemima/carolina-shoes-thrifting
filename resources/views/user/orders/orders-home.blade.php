@@ -44,6 +44,14 @@
                 <div class="col-lg-10">
                     <div class="wg-table table-all-user">
                         <div class="table-responsive">
+                            @php
+                                $courierUrls = [
+                                    'jne' => ['name' => 'JNE', 'url' => 'https://www.jne.co.id/tracking-trace'],
+                                    'jnt' => ['name' => 'J&T Express', 'url' => 'https://www.jet.co.id/track'],
+                                    'sicepat' => ['name' => 'SiCepat', 'url' => 'https://www.sicepat.com/checkAwb'],
+                                    'pos' => ['name' => 'Pos Indonesia', 'url' => 'https://www.posindonesia.co.id/id/tracking'],
+                                ];
+                            @endphp
                             <table class="table table-striped table-bordered">
                                 <thead>
                                     <tr>
@@ -53,16 +61,21 @@
                                         <th class="text-center">Subtotal</th>
                                         <th class="text-center">Tax</th>
                                         <th class="text-center">Total</th>
-
                                         <th class="text-center">Status</th>
                                         <th class="text-center">Order Date</th>
                                         <th class="text-center">Items</th>
                                         <th class="text-center">Delivered On</th>
+                                        <th class="text-center">Courier</th>
+                                        <th class="text-center">Tracking Number</th>
+                                        <th class="text-center">Expedition Link</th>
                                         <th></th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($orders as $order)
+                                        @php
+                                            $selectedCourier = $courierUrls[$order->courier] ?? null;
+                                        @endphp
                                         <tr>
                                             <td class="text-center">{{ $order->id }}</td>
                                             <td class="text-center">{{ $order->name }}</td>
@@ -83,6 +96,24 @@
                                             <td class="text-center">{{ $order->orderItems->count() }}</td>
                                             <td class="text-center">{{ $order->delivered_date }}</td>
                                             <td class="text-center">
+                                                {{ $selectedCourier['name'] ?? ($order->courier ? strtoupper($order->courier) : '-') }}
+                                            </td>
+                                            <td class="text-center">
+                                                {{ $order->tracking_number ?? '-' }}
+                                            </td>
+                                            <td class="text-center">
+                                                @if ($order->tracking_number && $selectedCourier)
+                                                    <a href="{{ $selectedCourier['url'] }}"
+                                                       target="_blank"
+                                                       rel="noopener noreferrer"
+                                                       class="btn btn-sm btn-outline-primary">
+                                                        Track ({{ $selectedCourier['name'] }})
+                                                    </a>
+                                                @else
+                                                    <span class="text-muted">-</span>
+                                                @endif
+                                            </td>
+                                            <td class="text-center">
                                                 <a href="{{ route('user.orders.details', ['order_id' => $order->id]) }}">
                                                     <div class="list-icon-function view-icon">
                                                         <div class="item eye">
@@ -102,7 +133,6 @@
                         {{ $orders->links('pagination::bootstrap-5') }}
                     </div>
                 </div>
-
             </div>
         </section>
     </main>
