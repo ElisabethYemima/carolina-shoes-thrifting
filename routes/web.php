@@ -67,6 +67,8 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['auth'])->group(function () {
     Route::get('/account-details', [UserController::class, 'accountDetails'])->name('user.account.details');
     Route::put('/account-details/update', [UserController::class, 'updateAccountDetails'])->name('user.account.update');
+    Route::get('/account-address', [UserController::class, 'accountAddress'])->name('user.account.address');
+    Route::put('/account-address/update', [UserController::class, 'updateAccountAddress'])->name('user.account.address.update');
 });
 });
 

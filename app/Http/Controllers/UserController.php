@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\Address;
 use App\Models\Transaction;
 use App\Services\UserService;
 use Illuminate\Http\Request;
@@ -82,5 +83,44 @@ public function updateAccountDetails(Request $request)
     $user->save();
 
     return back()->with('status', 'Account details berhasil diperbarui!');
+}
+
+public function accountAddress()
+{
+    $address = Address::where('user_id', Auth::id())->first();
+
+    return view('user.address.account-address', compact('address'));
+}
+
+public function updateAccountAddress(Request $request)
+{
+    $request->validate([
+        'name'     => 'required|string|max:100',
+        'phone'    => 'required|string|max:30',
+        'zip'      => 'required|string|max:20',
+        'state'    => 'required|string|max:100',
+        'city'     => 'required|string|max:100',
+        'address'  => 'required|string|max:255',
+        'locality' => 'nullable|string|max:150',
+        'landmark' => 'nullable|string|max:150',
+    ]);
+
+    Address::updateOrCreate(
+        ['user_id' => Auth::id()],
+        [
+            'user_id'  => Auth::id(),
+            'name'     => $request->name,
+            'phone'    => $request->phone,
+            'zip'      => $request->zip,
+            'state'    => $request->state,
+            'city'     => $request->city,
+            'address'  => $request->address,
+            'locality' => $request->locality ?? '',
+            'landmark' => $request->landmark ?? '',
+            'country'  => 'Indonesia',
+        ]
+    );
+
+    return redirect()->route('user.address.account-address')->with('status', 'Address updated successfully!');
 }
 }
