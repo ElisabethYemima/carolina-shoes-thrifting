@@ -313,11 +313,16 @@
                                             id="dropdownMenuButton3" data-bs-toggle="dropdown" aria-expanded="false">
                                             <span class="header-user wg-user">
                                                 <span class="image">
-                                                    <img src="images/avatar/user-1.png" alt="">
+                                                    <span
+                                                        class="image d-flex align-items-center justify-content-center bg-dark text-white fw-bold rounded-circle"
+                                                        style="width: 36px; height: 36px; font-size: 13px;">
+                                                        KS
+                                                    </span>
                                                 </span>
                                                 <span class="flex flex-column">
-                                                    <span class="body-title mb-2">Ziad Hany</span>
-                                                    <span class="text-tiny">Admin</span>
+                                                    <span class="body-title mb-2">{{ Auth::user()->name }}</span>
+                                                    <span
+                                                        class="text-tiny">{{ Auth::user()->utype === 'ADM' ? 'Admin' : 'User' }}</span>
                                                 </span>
                                             </span>
                                         </button>
@@ -337,7 +342,8 @@
                                                         <i class="icon-mail"></i>
                                                     </div>
                                                     <div class="body-title-2">Inbox</div>
-                                                    <div class="number" style="color: blue">{{ $inboxCount ?? 0 }}</div>
+                                                    <div class="number" style="color: blue">{{ $inboxCount ?? 0 }}
+                                                    </div>
                                                 </a>
                                             </li>
                                             <li>
