@@ -25,30 +25,6 @@
                             @method('PUT')
 
                             <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-floating my-3">
-                                        <input type="text" class="form-control @error('name') is-invalid @enderror"
-                                               placeholder="Full Name" name="name" id="name"
-                                               value="{{ old('name', $address->name ?? auth()->user()->name) }}" required="">
-                                        <label for="name">Full Name *</label>
-                                        @error('name')
-                                            <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
-                                        @enderror
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <div class="form-floating my-3">
-                                        <input type="text" class="form-control @error('phone') is-invalid @enderror"
-                                               placeholder="Phone Number" name="phone" id="phone"
-                                               value="{{ old('phone', $address->phone ?? auth()->user()->mobile) }}" required="">
-                                        <label for="phone">Phone Number *</label>
-                                        @error('phone')
-                                            <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
-                                        @enderror
-                                    </div>
-                                </div>
-
                                 <div class="col-md-4">
                                     <div class="form-floating my-3">
                                         <input type="text" class="form-control @error('zip') is-invalid @enderror"
