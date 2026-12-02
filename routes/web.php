@@ -107,6 +107,9 @@ Route::middleware(['auth', AuthAdmin::class])->group(function () {
     Route::get('/admin/orders', [AdminController::class, 'orders'])->name('admin.orders');
     Route::get('/admin/order/{order_id}/details', [AdminController::class, 'order_detailsk'])->name('admin.order.details');
     Route::put('/admin/order/update-status', [AdminController::class, 'update_order_status'])->name('admin.order.status.update');
+    Route::get('/admin/order/tracking', [AdminController::class, 'order_tracking'])->name('admin.order.tracking');
+    Route::put('/admin/order/{order_id}/tracking', [AdminController::class, 'update_order_tracking'])
+    ->name('admin.order.tracking.update');
 
     // Slides Route
     Route::get('/admin/slides', [AdminController::class, 'slides'])->name('admin.slides');

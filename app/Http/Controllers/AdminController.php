@@ -234,6 +234,38 @@ class AdminController extends Controller
         $status = $this->orderService->updateOrderStatus($request->order_id, $request->order_status);
         return back()->with("status", $status);
     }
+    public function order_tracking(Request $request)
+{
+    $query = Order::query();
+
+    if ($request->filled('search')) {
+        $search = $request->search;
+        $query->where(function ($q) use ($search) {
+            $q->where('id', $search)
+              ->orWhere('name', 'like', "%{$search}%")
+              ->orWhere('tracking_number', 'like', "%{$search}%");
+        });
+    }
+
+    $orders = $query->orderBy('created_at', 'DESC')->paginate(12)->withQueryString();
+
+    return view('admin.orders.order-tracking', compact('orders'));
+}
+
+public function update_order_tracking(Request $request, $order_id)
+{
+    $request->validate([
+        'courier' => 'nullable|string|max:50',
+        'tracking_number' => 'nullable|string|max:100',
+    ]);
+
+    $order = Order::findOrFail($order_id);
+    $order->courier = $request->courier;
+    $order->tracking_number = $request->tracking_number;
+    $order->save();
+
+    return back()->with('success', 'Order tracking updated successfully!');
+}
 
     //-------------------------------------- Slides Functions -----------------------------------
     public function slides()
