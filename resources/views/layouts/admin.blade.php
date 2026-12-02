@@ -329,7 +329,7 @@
                                         <ul class="dropdown-menu dropdown-menu-end has-content"
                                             aria-labelledby="dropdownMenuButton3">
                                             <li>
-                                                <a href="#" class="user-item">
+                                                <a href="{{ route('admin.account') }}" class="user-item">
                                                     <div class="icon">
                                                         <i class="icon-user"></i>
                                                     </div>
@@ -347,7 +347,7 @@
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="#" class="user-item">
+                                                <a href="{{ route('admin.taskboard') }}" class="user-item">
                                                     <div class="icon">
                                                         <i class="icon-file-text"></i>
                                                     </div>
@@ -355,7 +355,7 @@
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="#" class="user-item">
+                                                <a href="{{ route('admin.support') }}" class="user-item">
                                                     <div class="icon">
                                                         <i class="icon-headphones"></i>
                                                     </div>

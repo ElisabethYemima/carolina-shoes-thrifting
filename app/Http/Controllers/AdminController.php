@@ -15,6 +15,8 @@ use App\Services\SlideService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Intervention\Image\Laravel\Facades\Image;
 
 class AdminController extends Controller
@@ -235,37 +237,37 @@ class AdminController extends Controller
         return back()->with("status", $status);
     }
     public function order_tracking(Request $request)
-{
-    $query = Order::query();
+    {
+        $query = Order::query();
 
-    if ($request->filled('search')) {
-        $search = $request->search;
-        $query->where(function ($q) use ($search) {
-            $q->where('id', $search)
-              ->orWhere('name', 'like', "%{$search}%")
-              ->orWhere('tracking_number', 'like', "%{$search}%");
-        });
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('id', $search)
+                    ->orWhere('name', 'like', "%{$search}%")
+                    ->orWhere('tracking_number', 'like', "%{$search}%");
+            });
+        }
+
+        $orders = $query->orderBy('created_at', 'DESC')->paginate(12)->withQueryString();
+
+        return view('admin.orders.order-tracking', compact('orders'));
     }
 
-    $orders = $query->orderBy('created_at', 'DESC')->paginate(12)->withQueryString();
+    public function update_order_tracking(Request $request, $order_id)
+    {
+        $request->validate([
+            'courier'         => 'nullable|string|max:50',
+            'tracking_number' => 'nullable|string|max:100',
+        ]);
 
-    return view('admin.orders.order-tracking', compact('orders'));
-}
+        $order                  = Order::findOrFail($order_id);
+        $order->courier         = $request->courier;
+        $order->tracking_number = $request->tracking_number;
+        $order->save();
 
-public function update_order_tracking(Request $request, $order_id)
-{
-    $request->validate([
-        'courier' => 'nullable|string|max:50',
-        'tracking_number' => 'nullable|string|max:100',
-    ]);
-
-    $order = Order::findOrFail($order_id);
-    $order->courier = $request->courier;
-    $order->tracking_number = $request->tracking_number;
-    $order->save();
-
-    return back()->with('success', 'Order tracking updated successfully!');
-}
+        return back()->with('success', 'Order tracking updated successfully!');
+    }
 
     //-------------------------------------- Slides Functions -----------------------------------
     public function slides()
@@ -325,47 +327,47 @@ public function update_order_tracking(Request $request, $order_id)
 
     //--------------------------- Search Functions -----------------------------
     public function search(Request $request)
-{
-    $query = strtolower(trim($request->input('query')));
+    {
+        $query = strtolower(trim($request->input('query')));
 
-    // Daftar menu sidebar admin
-    $menus = [
-        ['name' => 'Dashboard',  'url' => route('admin.index')],
-        ['name' => 'Products',   'url' => route('admin.products')],
-        ['name' => 'Add Product','url' => route('admin.product.add')],
-        ['name' => 'Brand',      'url' => route('admin.brands')],
-        ['name' => 'Category',   'url' => route('admin.categories')],
-        ['name' => 'Order',      'url' => route('admin.orders')],
-        ['name' => 'Slides',     'url' => route('admin.slides')],
-        ['name' => 'Coupons',    'url' => route('admin.coupons')],
-        ['name' => 'Contacts',   'url' => route('admin.contacts')],
-        ['name' => 'User',       'url' => route('admin.users')],
-    ];
+        // Daftar menu sidebar admin
+        $menus = [
+            ['name' => 'Dashboard', 'url' => route('admin.index')],
+            ['name' => 'Products', 'url' => route('admin.products')],
+            ['name' => 'Add Product', 'url' => route('admin.product.add')],
+            ['name' => 'Brand', 'url' => route('admin.brands')],
+            ['name' => 'Category', 'url' => route('admin.categories')],
+            ['name' => 'Order', 'url' => route('admin.orders')],
+            ['name' => 'Slides', 'url' => route('admin.slides')],
+            ['name' => 'Coupons', 'url' => route('admin.coupons')],
+            ['name' => 'Contacts', 'url' => route('admin.contacts')],
+            ['name' => 'User', 'url' => route('admin.users')],
+        ];
 
-    // Cari menu yang cocok
-    $matchedMenus = array_values(array_filter($menus, function ($menu) use ($query) {
-        return str_contains(strtolower($menu['name']), $query);
-    }));
+        // Cari menu yang cocok
+        $matchedMenus = array_values(array_filter($menus, function ($menu) use ($query) {
+            return str_contains(strtolower($menu['name']), $query);
+        }));
 
-    // Jika request berasal dari tombol Enter (bukan AJAX)
-    if (!$request->ajax()) {
-        if (count($matchedMenus) > 0) {
-            return redirect($matchedMenus[0]['url']);
+        // Jika request berasal dari tombol Enter (bukan AJAX)
+        if (! $request->ajax()) {
+            if (count($matchedMenus) > 0) {
+                return redirect($matchedMenus[0]['url']);
+            }
+            return redirect()->route('admin.products');
         }
-        return redirect()->route('admin.products');
+
+        // Jika request berasal dari ketikan live (AJAX)
+        $products = Product::where('name', 'LIKE', "%{$query}%")
+            ->orWhere('SKU', 'LIKE', "%{$query}%")
+            ->take(5)
+            ->get();
+
+        return response()->json([
+            'menus'    => $matchedMenus,
+            'products' => $products,
+        ]);
     }
-
-    // Jika request berasal dari ketikan live (AJAX)
-    $products = Product::where('name', 'LIKE', "%{$query}%")
-                        ->orWhere('SKU', 'LIKE', "%{$query}%")
-                        ->take(5)
-                        ->get();
-
-    return response()->json([
-        'menus'    => $matchedMenus,
-        'products' => $products,
-    ]);
-}
 
     //--------------------------- Users Functions -----------------------------
     public function users(Request $request)
@@ -396,5 +398,52 @@ public function update_order_tracking(Request $request, $order_id)
         $user = User::findOrFail($id);
 
         return view('admin.user.user-edit', compact('user')); // Sesuaikan ke user-edit
+    }
+
+    // 1. Halaman Profil Admin
+    public function account()
+    {
+        $user = Auth::user();
+        return view('admin.account', compact('user'));
+    }
+
+    public function updateAccount(Request $request)
+    {
+        $user = \App\Models\User::findOrFail(Auth::id());
+
+        $request->validate([
+            'name'     => 'required|string|max:255',
+            'email'    => 'required|email|unique:users,email,' . $user->id,
+            'mobile'   => 'nullable|string|max:20',
+            'password' => 'nullable|min:8|confirmed',
+        ]);
+
+        $user->name   = $request->name;
+        $user->email  = $request->email;
+        $user->mobile = $request->mobile;
+
+        if ($request->filled('password')) {
+            $user->password = Hash::make($request->password);
+        }
+
+        $user->save();
+
+        return back()->with('status', 'Profil admin berhasil diperbarui!');
+    }
+
+// 2. Halaman Taskboard (Ringkasan tugas operasional dari data asli)
+    public function taskboard()
+    {
+        $pendingOrders    = \App\Models\Order::where('status', 'ordered')->count();
+        $unreadContacts   = \App\Models\Contact::count();
+        $lowStockProducts = \App\Models\Product::where('quantity', '<=', 1)->count();
+
+        return view('admin.taskboard', compact('pendingOrders', 'unreadContacts', 'lowStockProducts'));
+    }
+
+// 3. Halaman Support
+    public function support()
+    {
+        return view('admin.support');
     }
 }

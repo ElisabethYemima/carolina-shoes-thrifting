@@ -135,6 +135,12 @@ Route::middleware(['auth', AuthAdmin::class])->group(function () {
     Route::get('/admin/user/{id}/edit', [AdminController::class, 'editUser'])->name('admin.user.edit');
     Route::put('/admin/user/update', [AdminController::class, 'updateUser'])->name('admin.user.update');
     Route::delete('/admin/user/{id}/delete', [AdminController::class, 'deleteUser'])->name('admin.user.delete');
-#----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    // Admin Profile, Taskboard & Support Routes
+    Route::get('/admin/account', [AdminController::class, 'account'])->name('admin.account');
+    Route::put('/admin/account/update', [AdminController::class, 'updateAccount'])->name('admin.account.update');
+    Route::get('/admin/taskboard', [AdminController::class, 'taskboard'])->name('admin.taskboard');
+    Route::get('/admin/support', [AdminController::class, 'support'])->name('admin.support');
+    #----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 });
