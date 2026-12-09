@@ -69,7 +69,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <span class="shopping-cart__product-price">${{ $item->price }}</span>
+                                            <span class="shopping-cart__product-price">Rp {{ number_format((float) str_replace(',', '', $item->price), 0, ',', '.') }}</span>
                                         </td>
                                         <td>
                                             <div class="qty-control position-relative">
@@ -91,7 +91,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <span class="shopping-cart__subtotal">${{ $item->subTotal() }}</span>
+                                            <span class="shopping-cart__subtotal">Rp {{ number_format((float) str_replace(',', '', $item->subTotal()), 0, ',', '.') }}</span>
                                         </td>
                                         <td>
                                             <form method="POST"
@@ -158,15 +158,15 @@
                                         <tbody>
                                             <tr>
                                                 <th>Subtotal</th>
-                                                <td>${{ Cart::instance('cart')->subtotal() }}</td>
+                                                <td>Rp {{ number_format((float) str_replace(',', '', Cart::instance('cart')->subtotal()), 0, ',', '.') }}</td>
                                             </tr>
                                             <tr>
                                                 <th>Discount {{ Session::get('coupon')['code'] }}</th>
-                                                <td>${{ Session::get('discounts')['discount'] }}</td>
+                                                <td>Rp {{ number_format((float) str_replace(',', '', Session::get('discounts')['discount']), 0, ',', '.') }}</td>
                                             </tr>
                                             <tr>
                                                 <th>Subtotal After Discount</th>
-                                                <td>${{ Session::get('discounts')['subtotal'] }}</td>
+                                                <td>Rp {{ number_format((float) str_replace(',', '', Session::get('discounts')['subtotal']), 0, ',', '.') }}</td>
                                             </tr>
                                             <tr>
                                                 <th>Shipping</th>
@@ -174,11 +174,11 @@
                                             </tr>
                                             <tr>
                                                 <th>VAT</th>
-                                                <td>${{ Session::get('discounts')['tax'] }}</td>
+                                                <td>Rp {{ number_format((float) str_replace(',', '', Session::get('discounts')['tax']), 0, ',', '.') }}</td>
                                             </tr>
                                             <tr>
                                                 <th>Total</th>
-                                                <td>${{ Session::get('discounts')['total'] }}</td>
+                                                <td>Rp {{ number_format((float) str_replace(',', '', Session::get('discounts')['total']), 0, ',', '.') }}</td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -187,7 +187,7 @@
                                         <tbody>
                                             <tr>
                                                 <th>Subtotal</th>
-                                                <td>${{ Cart::instance('cart')->subtotal() }}</td>
+                                                <td>Rp {{ number_format((float) str_replace(',', '', Cart::instance('cart')->subtotal()), 0, ',', '.') }}</td>
                                             </tr>
                                             <tr>
                                                 <th>Shipping</th>
@@ -195,11 +195,11 @@
                                             </tr>
                                             <tr>
                                                 <th>VAT</th>
-                                                <td>${{ Cart::instance('cart')->tax() }}</td>
+                                                <td>Rp {{ number_format((float) str_replace(',', '', Cart::instance('cart')->tax()), 0, ',', '.') }}</td>
                                             </tr>
                                             <tr>
                                                 <th>Total</th>
-                                                <td>${{ Cart::instance('cart')->total() }}</td>
+                                                <td>Rp {{ number_format((float) str_replace(',', '', Cart::instance('cart')->total()), 0, ',', '.') }}</td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -213,13 +213,12 @@
                         </div>
                     </div>
                 @else
-                    <dev class="row">
-                        <dev class="col-md-12 text-center pt-5 bp-5">
+                    <div class="row">
+                        <div class="col-md-12 text-center pt-5 bp-5">
                             <p>NO Items founded in cart</p>
                             <a href="{{ route('shop.index') }}" class="btn btn-info">Shop Now</a>
-                        </dev>
-
-                    </dev>
+                        </div>
+                    </div>
                 @endif
             </div>
         </section>

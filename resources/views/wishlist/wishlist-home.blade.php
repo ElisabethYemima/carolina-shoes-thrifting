@@ -38,7 +38,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <span class="shopping-cart__product-price">${{ $item->price }}</span>
+                                            <span class="shopping-cart__product-price">Rp {{ number_format((float) str_replace(',', '', $item->price), 0, ',', '.') }}</span>
                                         </td>
                                         <td>
                                             {{ $item->qty }}
@@ -87,7 +87,7 @@
             @else
                 <div class="row">
                     <div class="col-md-12">
-                        <p>No item found un your Wishlist</p>
+                        <p>No item found in your Wishlist</p>
                         <a href="{{ route('shop.index') }}" class="btn btn-info">Wishlist Now</a>
                     </div>
                 </div>

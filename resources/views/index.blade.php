@@ -4,6 +4,7 @@
     {{-- ---------Main Section---------- --}}
     <main>
         <section class="swiper-container js-swiper-slider swiper-number-pagination slideshow"
+            style="height: 500px;"
             data-settings='{
         "autoplay": {
           "delay": 5000
@@ -17,9 +18,10 @@
                     <div class="swiper-slide">
                         <div class="overflow-hidden position-relative h-100">
                             <div class="slideshow-character position-absolute bottom-0 pos_right-center">
-                                <img loading="lazy" src="{{ asset('uploads/slides') }}/{{ $slide->image }}" width="542"
-                                    height="733" alt="Woman Fashion 1"
-                                    class="slideshow-character__img animate animate_fade animate_btt animate_delay-9 w-auto h-auto" />
+                                <img loading="lazy" src="{{ asset('uploads/slides') }}/{{ $slide->image }}"
+                                    style="max-height: 450px; width: auto; object-fit: contain;"
+                                    alt="{{ $slide->title }}"
+                                    class="slideshow-character__img animate animate_fade animate_btt animate_delay-9" />
                                 <div class="character_markup type2">
                                     <p
                                         class="text-uppercase font-sofia mark-grey-color animate animate_fade animate_btt animate_delay-10 mb-0">
@@ -49,8 +51,11 @@
                 </div>
             </div>
         </section>
+
         <div class="container mw-1620 bg-white border-radius-10">
             <div class="mb-3 mb-xl-5 pt-1 pb-4"></div>
+
+            {{-- Bagian You Might Like (Ukuran gambar sudah diperkecil) --}}
             <section class="category-carousel container">
                 <h2 class="section-title text-center mb-3 pb-xl-2 mb-xl-4">You Might Like</h2>
                 <div class="position-relative">
@@ -62,7 +67,7 @@
               "slidesPerView": 8,
               "slidesPerGroup": 1,
               "effect": "none",
-              "loop": true,
+              "loop": false,
               "navigation": {
                 "nextEl": ".products-carousel__next-1",
                 "prevEl": ".products-carousel__prev-1"
@@ -94,36 +99,38 @@
             }'>
                         <div class="swiper-wrapper">
                             @foreach ($categories as $category)
-                                <div class="swiper-slide">
-                                    <img loading="lazy" class="w-100 h-auto mb-3"
-                                        src="{{ asset('uploads/categories') }}/{{ $category->image }}" width="124"
-                                        height="124" alt="" />
+                                <div class="swiper-slide text-center">
+                                    <img loading="lazy" class="mb-3"
+                                        style="width: 130px; height: 130px; object-fit: cover; border-radius: 10%; margin: 0 auto;"
+                                        src="{{ asset('uploads/categories') }}/{{ $category->image }}"
+                                        alt="{{ $category->name }}" />
                                     <div class="text-center">
                                         <a href="{{ route('shop.index', ['categories' => $category->id]) }}"
                                             class="menu-link fw-medium">{{ $category->name }}</a>
                                     </div>
-
                                 </div>
                             @endforeach
-                        </div><!-- /.swiper-wrapper -->
-                    </div><!-- /.swiper-container js-swiper-slider -->
+                        </div>
+                    </div>
 
                     <div
                         class="products-carousel__prev products-carousel__prev-1 position-absolute top-50 d-flex align-items-center justify-content-center">
                         <svg width="25" height="25" viewBox="0 0 25 25" xmlns="http://www.w3.org/2000/svg">
                             <use href="#icon_prev_md" />
                         </svg>
-                    </div><!-- /.products-carousel__prev -->
+                    </div>
                     <div
                         class="products-carousel__next products-carousel__next-1 position-absolute top-50 d-flex align-items-center justify-content-center">
                         <svg width="25" height="25" viewBox="0 0 25 25" xmlns="http://www.w3.org/2000/svg">
                             <use href="#icon_next_md" />
                         </svg>
-                    </div><!-- /.products-carousel__next -->
-                </div><!-- /.position-relative -->
+                    </div>
+                </div>
             </section>
+
             <div class="mb-3 mb-xl-5 pt-1 pb-4"></div>
 
+            {{-- Bagian Featured Products --}}
             <section class="products-grid container">
                 <h2 class="section-title text-center mb-3 pb-xl-3 mb-xl-4">Featured Products</h2>
 
@@ -132,10 +139,10 @@
                         <div class="col-6 col-md-4 col-lg-3">
                             <div class="product-card product-card_style3 mb-3 mb-md-4 mb-xxl-5">
                                 <div class="pc__img-wrapper">
-                                    <a href="details.html">
+                                    <a href="{{ route('shop.product.details', ['product_slug' => $fproduct->slug]) }}">
                                         <img loading="lazy" src="{{ asset('uploads/products') }}/{{ $fproduct->image }}"
-                                            width="330" height="400" alt="Cropped Faux leather Jacket"
-                                            class="pc__img">
+                                            width="330" height="400" alt="{{ $fproduct->name }}"
+                                            class="pc__img" style="object-fit: cover;">
                                     </a>
                                 </div>
 
@@ -145,28 +152,28 @@
                                     </h6>
                                     <div class="product-card__price d-flex align-items-center">
                                         <span class="money price text-secondary">
-                                            @if ($sproduct->sale_price)
-                                                <s>{{ $sproduct->regular_price }} </s>
-                                                ${{ $sproduct->sale_price }}
+                                            @if ($fproduct->sale_price && $fproduct->sale_price < $fproduct->regular_price)
+                                                <s>Rp {{ number_format($fproduct->regular_price, 0, ',', '.') }}</s>
+                                                Rp {{ number_format($fproduct->sale_price, 0, ',', '.') }}
                                             @else
-                                                ${{ $sproduct->regular_price }}
+                                                Rp {{ number_format($fproduct->regular_price, 0, ',', '.') }}
                                             @endif
                                         </span>
                                     </div>
+
                                 </div>
                             </div>
                         </div>
                     @endforeach
-                </div><!-- /.row -->
+                </div>
 
                 <div class="text-center mt-2">
-                    <a class="btn-link btn-link_lg default-underline text-uppercase fw-medium" href="#">Load
-                        More</a>
+                    <a class="btn-link btn-link_lg default-underline text-uppercase fw-medium"
+                        href="{{ route('shop.index') }}">Load More</a>
                 </div>
             </section>
         </div>
 
         <div class="mb-3 mb-xl-5 pt-1 pb-4"></div>
-
     </main>
 @endsection

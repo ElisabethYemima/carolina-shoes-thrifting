@@ -20,8 +20,11 @@ class HomeController extends Controller
 
     public function index()
     {
-        $data = $this->homeService->getHomeData();
-        return view('index', $data);
+        $slides = Slide::where('status', 1)->get()->take(3);
+        $categories = Category::orderBy('name')->get();
+        $fproducts = Product::where('featured', 1)->get()->take(8);
+
+    return view('index', compact('slides', 'categories', 'fproducts'));
     }
 
     public function contact()
