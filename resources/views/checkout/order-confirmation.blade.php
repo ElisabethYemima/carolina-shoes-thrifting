@@ -42,19 +42,19 @@
                 <div class="order-info">
                     <div class="order-info__item">
                         <label>Order Number</label>
-                        <span>{{$order->id}}</span>
+                        <span>{{ $order->id }}</span>
                     </div>
                     <div class="order-info__item">
                         <label>Date</label>
-                        <span>{{$order->created_at}}</span>
+                        <span>{{ $order->created_at }}</span>
                     </div>
                     <div class="order-info__item">
                         <label>Total</label>
-                        <span>${{$order->total}}</span>
+                        <span>Rp {{ number_format((float) str_replace(',', '', $order->total), 0, ',', '.') }}</span>
                     </div>
                     <div class="order-info__item">
-                        <label>Paymetn Method</label>
-                        <span>{{$order->transaction->mode}}</span>
+                        <label>Payment Method</label>
+                        <span>{{ $order->transaction->mode }}</span>
                     </div>
                 </div>
                 <div class="checkout__totals-wrapper">
@@ -68,27 +68,27 @@
                                 </tr>
                             </thead>
                             <tbody>
-                            @foreach ($order->orderItems as $item )
-                            <tr>
-                                <td>
-                                    {{$item->product->name}} x {{$item->quantity}}
-                                </td>
-                                <td class="text-right">
-                                    ${{$item->price}}
-                                </td>
-                            </tr>
-                            @endforeach
+                                @foreach ($order->orderItems as $item)
+                                    <tr>
+                                        <td>
+                                            {{ $item->product->name }} x {{ $item->quantity }}
+                                        </td>
+                                        <td class="text-right">
+                                            Rp {{ number_format((float) str_replace(',', '', $item->price), 0, ',', '.') }}
+                                        </td>
+                                    </tr>
+                                @endforeach
                             </tbody>
                         </table>
                         <table class="checkout-totals">
                             <tbody>
                                 <tr>
                                     <th>SUBTOTAL</th>
-                                    <td class="text-right">${{$order->subtotal}}</td>
+                                    <td class="text-right">Rp {{ number_format((float) str_replace(',', '', $order->subtotal), 0, ',', '.') }}</td>
                                 </tr>
                                 <tr>
                                     <th>DISCOUNT</th>
-                                    <td class="text-right">${{$order->discount}}</td>
+                                    <td class="text-right">Rp {{ number_format((float) str_replace(',', '', $order->discount), 0, ',', '.') }}</td>
                                 </tr>
                                 <tr>
                                     <th>SHIPPING</th>
@@ -96,11 +96,11 @@
                                 </tr>
                                 <tr>
                                     <th>VAT</th>
-                                    <td class="text-right">${{$order->tax}}</td>
+                                    <td class="text-right">Rp {{ number_format((float) str_replace(',', '', $order->tax), 0, ',', '.') }}</td>
                                 </tr>
                                 <tr>
                                     <th>TOTAL</th>
-                                    <td class="text-right">${{$order->total}}</td>
+                                    <td class="text-right">Rp {{ number_format((float) str_replace(',', '', $order->total), 0, ',', '.') }}</td>
                                 </tr>
                             </tbody>
                         </table>

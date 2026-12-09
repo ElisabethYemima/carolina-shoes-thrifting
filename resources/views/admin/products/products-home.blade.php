@@ -67,8 +67,14 @@
                                     <div class="text-tiny mt-3">{{$product->slug}}</div>
                                 </div>
                             </td>
-                            <td>${{$product->regular_price}}</td>
-                            <td>${{$product->sale_price}}</td>
+                            <td>Rp {{ number_format((float) str_replace(',', '', $product->regular_price), 0, ',', '.') }}</td>
+                            <td>
+                                @if ($product->sale_price)
+                                    Rp {{ number_format((float) str_replace(',', '', $product->sale_price), 0, ',', '.') }}
+                                @else
+                                    -
+                                @endif
+                            </td>
                             <td>{{$product->SKU}}</td>
                             <td>{{$product->category->name}}</td>
                             <td>{{$product->brand->name}}</td>

@@ -51,7 +51,7 @@
                             <td>{{ $order->delivered_date }}</td>
                             <th>Canceled Date</th>
                             <td>{{ $order->canceled_date }}</td>
-                            k/tr>
+                        </tr>
                         <tr>
                             <th>Order Status</th>
                             <td colspan="5">
@@ -103,7 +103,7 @@
                                                 target="_blank" class="body-title-2">{{ $item->product->name }}</a>
                                         </div>
                                     </td>
-                                    <td class="text-center">${{ $item->price }}</td>
+                                    <td class="text-center">Rp {{ number_format((float) str_replace(',', '', $item->price), 0, ',', '.') }}</td>
                                     <td class="text-center">{{ $item->quantity }}</td>
                                     <td class="text-center">{{ $item->product->SKU }}</td>
                                     <td class="text-center">{{ $item->product->category->name }}</td>
@@ -151,15 +151,15 @@
                     <tbody>
                         <tr>
                             <th>Subtotal</th>
-                            <td>{{ $order->subtotal }}</td>
+                            <td>Rp {{ number_format((float) str_replace(',', '', $order->subtotal), 0, ',', '.') }}</td>
                             <th>Tax</th>
-                            <td>{{ $order->tax }}</td>
+                            <td>Rp {{ number_format((float) str_replace(',', '', $order->tax), 0, ',', '.') }}</td>
                             <th>Discount</th>
-                            <td>{{ $order->discount }}</td>
+                            <td>Rp {{ number_format((float) str_replace(',', '', $order->discount), 0, ',', '.') }}</td>
                         </tr>
                         <tr>
                             <th>Total</th>
-                            <td>{{ $order->total }}</td>
+                            <td>Rp {{ number_format((float) str_replace(',', '', $order->total), 0, ',', '.') }}</td>
                             <th>Payment Mode</th>
                             <td>{{ $transaction->mode }}</td>
                             <th>Status</th>

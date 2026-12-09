@@ -14,7 +14,7 @@
                                     </div>
                                     <div>
                                         <div class="body-text mb-2">Total Orders</div>
-                                        <h4> {{ $dashboardDatas[0]->Total }} </h4>
+                                        <h4>{{ $dashboardDatas[0]->Total }}</h4>
                                     </div>
                                 </div>
                             </div>
@@ -25,11 +25,11 @@
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap14">
                                     <div class="image ic-bg">
-                                        <i class="icon-dollar-sign"></i>
+                                        <span style="font-weight: 700; font-size: 18px; color: #2275fc;">Rp</span>
                                     </div>
                                     <div>
                                         <div class="body-text mb-2">Total Amount</div>
-                                        <h4>{{ $dashboardDatas[0]->TotalAmount }}</h4>
+                                        <h4>Rp {{ number_format((float) str_replace(',', '', $dashboardDatas[0]->TotalAmount), 0, ',', '.') }}</h4>
                                     </div>
                                 </div>
                             </div>
@@ -55,11 +55,11 @@
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap14">
                                     <div class="image ic-bg">
-                                        <i class="icon-dollar-sign"></i>
+                                        <span style="font-weight: 700; font-size: 18px; color: #2275fc;">Rp</span>
                                     </div>
                                     <div>
                                         <div class="body-text mb-2">Pending Orders Amount</div>
-                                        <h4>{{ $dashboardDatas[0]->TotalOrderedAmount }}</h4>
+                                        <h4>Rp {{ number_format((float) str_replace(',', '', $dashboardDatas[0]->TotalOrderedAmount), 0, ',', '.') }}</h4>
                                     </div>
                                 </div>
                             </div>
@@ -88,11 +88,11 @@
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap14">
                                     <div class="image ic-bg">
-                                        <i class="icon-dollar-sign"></i>
+                                        <span style="font-weight: 700; font-size: 18px; color: #2275fc;">Rp</span>
                                     </div>
                                     <div>
                                         <div class="body-text mb-2">Delivered Orders Amount</div>
-                                        <h4>{{ $dashboardDatas[0]->TotalDeliveredAmount }}</h4>
+                                        <h4>Rp {{ number_format((float) str_replace(',', '', $dashboardDatas[0]->TotalDeliveredAmount), 0, ',', '.') }}</h4>
                                     </div>
                                 </div>
                             </div>
@@ -118,11 +118,11 @@
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap14">
                                     <div class="image ic-bg">
-                                        <i class="icon-dollar-sign"></i>
+                                        <span style="font-weight: 700; font-size: 18px; color: #2275fc;">Rp</span>
                                     </div>
                                     <div>
                                         <div class="body-text mb-2">Canceled Orders Amount</div>
-                                        <h4>{{ $dashboardDatas[0]->TotalCanceledAmount }}</h4>
+                                        <h4>Rp {{ number_format((float) str_replace(',', '', $dashboardDatas[0]->TotalCanceledAmount), 0, ',', '.') }}</h4>
                                     </div>
                                 </div>
                             </div>
@@ -145,7 +145,7 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap10">
-                                <h4>${{ $TotalAmount }}</h4>
+                                <h4>Rp {{ number_format((float) str_replace(',', '', $TotalAmount), 0, ',', '.') }}</h4>
                             </div>
                         </div>
                         <div>
@@ -156,7 +156,7 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap10">
-                                <h4>${{ $TotalOrderedAmount }}</h4>
+                                <h4>Rp {{ number_format((float) str_replace(',', '', $TotalOrderedAmount), 0, ',', '.') }}</h4>
                             </div>
                         </div>
                         <div>
@@ -167,7 +167,7 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap10">
-                                <h4>${{ $TotalDeliveredAmount }}</h4>
+                                <h4>Rp {{ number_format((float) str_replace(',', '', $TotalDeliveredAmount), 0, ',', '.') }}</h4>
                             </div>
                             <div class="mb-2">
                                 <div class="block-legend">
@@ -176,7 +176,7 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap10">
-                                <h4>${{ $TotalCanceledAmount }}</h4>
+                                <h4>Rp {{ number_format((float) str_replace(',', '', $TotalCanceledAmount), 0, ',', '.') }}</h4>
                             </div>
                         </div>
                     </div>
@@ -220,9 +220,9 @@
                                             <td class="text-center">{{ $order->id }}</td>
                                             <td class="text-center">{{ $order->name }}</td>
                                             <td class="text-center">{{ $order->phone }}</td>
-                                            <td class="text-center">${{ $order->subtotal }}</td>
-                                            <td class="text-center">${{ $order->tax }}</td>
-                                            <td class="text-center">${{ $order->total }}</td>
+                                            <td class="text-center">Rp {{ number_format((float) str_replace(',', '', $order->subtotal), 0, ',', '.') }}</td>
+                                            <td class="text-center">Rp {{ number_format((float) str_replace(',', '', $order->tax), 0, ',', '.') }}</td>
+                                            <td class="text-center">Rp {{ number_format((float) str_replace(',', '', $order->total), 0, ',', '.') }}</td>
                                             <td class="text-center">
                                                 @if ($order->status == 'delivered')
                                                     <span class="badge bg-success">Delivered</span>
@@ -268,17 +268,17 @@
                     var options = {
                         series: [{
                                 name: 'Total',
-                                data: [{{$AmountM}}]
+                                data: [{{ $AmountM }}]
                             }, {
                                 name: 'Pending',
-                                data: [{{$OrderedAmountM}}]
+                                data: [{{ $OrderedAmountM }}]
                             },
                             {
                                 name: 'Delivered',
-                                data: [{{$DeliveredAmountM}}]
+                                data: [{{ $DeliveredAmountM }}]
                             }, {
                                 name: 'Canceled',
-                                data: [{{$CanceledAmountM}}]
+                                data: [{{ $CanceledAmountM }}]
                             }
                         ],
                         chart: {
@@ -324,7 +324,7 @@
                         tooltip: {
                             y: {
                                 formatter: function(val) {
-                                    return "$ " + val + ""
+                                    return "Rp " + new Intl.NumberFormat('id-ID').format(val);
                                 }
                             }
                         }

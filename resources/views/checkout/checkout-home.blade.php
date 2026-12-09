@@ -12,14 +12,14 @@
                         <em>Manage Your Items List</em>
                     </span>
                 </a>
-                <a href="javascript::void(0)" class="checkout-steps__item active">
+                <a href="javascript:void(0)" class="checkout-steps__item active">
                     <span class="checkout-steps__item-number">02</span>
                     <span class="checkout-steps__item-title">
                         <span>Shipping and Checkout</span>
                         <em>Checkout Your Items List</em>
                     </span>
                 </a>
-                <a href="javascript::void(0)" class="checkout-steps__item">
+                <a href="javascript:void(0)" class="checkout-steps__item">
                     <span class="checkout-steps__item-number">03</span>
                     <span class="checkout-steps__item-title">
                         <span>Confirmation</span>
@@ -27,7 +27,7 @@
                     </span>
                 </a>
             </div>
-            <form name="checkout-form" action="{{route('cart.place.an.order')}}" method="POST">
+            <form name="checkout-form" action="{{ route('cart.place.an.order') }}" method="POST">
                 @csrf
                 <div class="checkout-form">
                     <div class="billing-info__wrapper">
@@ -60,58 +60,58 @@
                             <div class="row mt-5">
                                 <div class="col-md-6">
                                     <div class="form-floating my-3">
-                                        <input type="text" class="form-control" name="name" required="" value="{{old('name')}}">
+                                        <input type="text" class="form-control" name="name" required="" value="{{ old('name') }}">
                                         <label for="name">Full Name *</label>
-                                        @error('name') <span class="text-danger">{{$message}}</span> @enderror
+                                        @error('name') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating my-3">
-                                        <input type="text" class="form-control" name="phone" required="" value="{{old('phone')}}">
+                                        <input type="text" class="form-control" name="phone" required="" value="{{ old('phone') }}">
                                         <label for="phone">Phone Number *</label>
-                                        @error('phone') <span class="text-danger">{{$message}}</span> @enderror
+                                        @error('phone') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-floating my-3">
-                                        <input type="text" class="form-control" name="zip" required="" value="{{old('zip')}}" >
+                                        <input type="text" class="form-control" name="zip" required="" value="{{ old('zip') }}">
                                         <label for="zip">Pincode *</label>
-                                        @error('zip') <span class="text-danger">{{$message}}</span> @enderror
+                                        @error('zip') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-floating mt-3 mb-3">
-                                        <input type="text" class="form-control" name="state" required=""value="{{old('state')}}" >
+                                        <input type="text" class="form-control" name="state" required="" value="{{ old('state') }}">
                                         <label for="state">State *</label>
-                                        @error('state') <span class="text-danger">{{$message}}</span> @enderror
+                                        @error('state') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-floating my-3">
-                                        <input type="text" class="form-control" name="city" required="" value="{{old('city')}}">
+                                        <input type="text" class="form-control" name="city" required="" value="{{ old('city') }}">
                                         <label for="city">Town / City *</label>
-                                        @error('city') <span class="text-danger">{{$message}}</span> @enderror
+                                        @error('city') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating my-3">
-                                        <input type="text" class="form-control" name="address" required="" value="{{old('address')}}">
+                                        <input type="text" class="form-control" name="address" required="" value="{{ old('address') }}">
                                         <label for="address">House no, Building Name *</label>
-                                        @error('address') <span class="text-danger">{{$message}}</span> @enderror
+                                        @error('address') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating my-3">
-                                        <input type="text" class="form-control" name="locality" required="" value="{{old('locality')}}">
+                                        <input type="text" class="form-control" name="locality" required="" value="{{ old('locality') }}">
                                         <label for="locality">Road Name, Area, Colony *</label>
-                                        @error('locality') <span class="text-danger">{{$message}}</span> @enderror
+                                        @error('locality') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-12">
                                     <div class="form-floating my-3">
-                                        <input type="text" class="form-control" name="landmark" required="" value="{{old('landmark')}}">
+                                        <input type="text" class="form-control" name="landmark" required="" value="{{ old('landmark') }}">
                                         <label for="landmark">Landmark *</label>
-                                        @error('landmark') <span class="text-danger">{{$message}}</span> @enderror
+                                        @error('landmark') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                             </div>
@@ -129,77 +129,75 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach (Cart::instance('cart') as $item )
-
-
-                                        <tr>
-                                            <td>
-                                                {{$item->name}} x {{$item->qty}}
-                                            </td>
-                                            <td align="right">
-                                                ${{$item->subtotal()}}
-                                            </td>
-                                        </tr>
+                                        @foreach (Cart::instance('cart')->content() as $item)
+                                            <tr>
+                                                <td>
+                                                    {{ $item->name }} x {{ $item->qty }}
+                                                </td>
+                                                <td align="right">
+                                                    Rp {{ number_format((float) str_replace(',', '', $item->subtotal()), 0, ',', '.') }}
+                                                </td>
+                                            </tr>
                                         @endforeach
                                     </tbody>
                                 </table>
                                 @if (Session::has('discounts'))
-                                <table class="checkout-totals">
-                                    <tbody>
-                                        <tr>
-                                            <th>Subtotal</th>
-                                            <td class="text-right">${{ Cart::instance('cart')->subtotal() }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Discount {{ Session::get('coupon')['code'] }}</th>
-                                            <td class="text-right">${{ Session::get('discounts')['discount'] }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Subtotal After Discount</th>
-                                            <td class="text-right">${{ Session::get('discounts')['subtotal'] }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Shipping</th>
-                                            <td class="text-right">FREE</td>
-                                        </tr>
-                                        <tr>
-                                            <th>VAT</th>
-                                            <td class="text-right">${{ Session::get('discounts')['tax'] }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Total</th>
-                                            <td class="text-right">${{ Session::get('discounts')['total'] }}</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                    <table class="checkout-totals">
+                                        <tbody>
+                                            <tr>
+                                                <th>Subtotal</th>
+                                                <td class="text-right">Rp {{ number_format((float) str_replace(',', '', Cart::instance('cart')->subtotal()), 0, ',', '.') }}</td>
+                                            </tr>
+                                            <tr>
+                                                <th>Discount {{ Session::get('coupon')['code'] }}</th>
+                                                <td class="text-right">Rp {{ number_format((float) str_replace(',', '', Session::get('discounts')['discount']), 0, ',', '.') }}</td>
+                                            </tr>
+                                            <tr>
+                                                <th>Subtotal After Discount</th>
+                                                <td class="text-right">Rp {{ number_format((float) str_replace(',', '', Session::get('discounts')['subtotal']), 0, ',', '.') }}</td>
+                                            </tr>
+                                            <tr>
+                                                <th>Shipping</th>
+                                                <td class="text-right">FREE</td>
+                                            </tr>
+                                            <tr>
+                                                <th>VAT</th>
+                                                <td class="text-right">Rp {{ number_format((float) str_replace(',', '', Session::get('discounts')['tax']), 0, ',', '.') }}</td>
+                                            </tr>
+                                            <tr>
+                                                <th>Total</th>
+                                                <td class="text-right">Rp {{ number_format((float) str_replace(',', '', Session::get('discounts')['total']), 0, ',', '.') }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
                                 @else
-                                <table class="checkout-totals">
-                                    <tbody>
-                                        <tr>
-                                            <th>SUBTOTAL</th>
-                                            <td class="text-right">${{Cart::instance('cart')->subtotal()}}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>SHIPPING</th>
-                                            <td class="text-right">Free shipping</td>
-                                        </tr>
-                                        <tr>
-                                            <th>VAT</th>
-                                            <td class="text-right">${{Cart::instance('cart')->tax()}}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>TOTAL</th>
-                                            <td class="text-right">${{Cart::instance('cart')->total()}}</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                    <table class="checkout-totals">
+                                        <tbody>
+                                            <tr>
+                                                <th>SUBTOTAL</th>
+                                                <td class="text-right">Rp {{ number_format((float) str_replace(',', '', Cart::instance('cart')->subtotal()), 0, ',', '.') }}</td>
+                                            </tr>
+                                            <tr>
+                                                <th>SHIPPING</th>
+                                                <td class="text-right">Free shipping</td>
+                                            </tr>
+                                            <tr>
+                                                <th>VAT</th>
+                                                <td class="text-right">Rp {{ number_format((float) str_replace(',', '', Cart::instance('cart')->tax()), 0, ',', '.') }}</td>
+                                            </tr>
+                                            <tr>
+                                                <th>TOTAL</th>
+                                                <td class="text-right">Rp {{ number_format((float) str_replace(',', '', Cart::instance('cart')->total()), 0, ',', '.') }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
                                 @endif
                             </div>
                             <div class="checkout__payment-methods">
                                 <div class="form-check">
                                     <input class="form-check-input form-check-input_fill" type="radio" name="mode" id="mode1" value="card">
                                     <label class="form-check-label" for="mode1">
-                                        Debit or Credit Cart
+                                        Debit or Credit Card
                                     </label>
                                 </div>
                                 <div class="form-check">
